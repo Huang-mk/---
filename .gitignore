@@ -8,7 +8,6 @@ __pycache__/
 weights/
 
 data/
-runs/
 .gradio/
 *.sqlite*
 *.log

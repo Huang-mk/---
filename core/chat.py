@@ -1,7 +1,7 @@
 from collections import deque
 
 from core.inference import SYSTEM, Metrics, generate
-from core.retrieval import grounded
+
 
 
 def as_text(content):
@@ -36,16 +36,10 @@ def build_messages(message, history, rounds, system):
     return messages + [{"role": "user", "content": message.strip()}]
 
 
-def respond(message, history, model, rounds, temperature, limit, system, index=None):
+def respond(message, history, model, rounds, temperature, limit, system):
     if not message.strip():
         raise ValueError("请输入问题。")
     stats = Metrics()
-    hits = index.search(message) if index else []
-    if index and not hits:
-        yield "资料不足，未找到匹配片段。请尝试使用文档中的关键词。", stats, []
-        return
-    question = grounded(message, hits) if index else message
-    # Isolate document queries from stale context in other documents.
-    messages = build_messages(question, history, 0 if index else rounds, system)
+    messages = build_messages(message, history, rounds, system)
     for answer in generate(model, messages, temperature, limit, stats):
-        yield answer, stats, hits
+        yield answer, stats

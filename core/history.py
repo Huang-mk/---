@@ -1,4 +1,4 @@
-"""Only explicit snapshots are persisted. The uploaded file itself is never stored here."""
+"""Only explicit snapshots are persisted."""
 import json
 import sqlite3
 from contextlib import closing, contextmanager
