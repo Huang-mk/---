@@ -1,0 +1,6 @@
+.gradio-container {max-width: 1240px !important; margin: auto;}
+#mast {background: #103e44; padding: 20px 26px; border-radius: 16px;}
+#mast h1 {color: #f1fffb; font-size: 26px; letter-spacing: .04em;}
+#mast p {color: #a3e5d6; font-size: 13px;}
+#metrics {padding: 8px 14px; border-left: 3px solid #14b8a6; font-variant-numeric: tabular-nums;}
+@media (max-width: 700px) {#mast {padding: 12px 16px;}}

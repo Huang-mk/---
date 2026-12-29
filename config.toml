@@ -1,0 +1,6 @@
+[chat]
+default_model = "qwen2.5:1.5b"
+system = "你是一个友好、专业的中文智能助手。请准确、简洁地回答问题。"
+rounds = 6
+temperature = 0.7
+max_tokens = 512
